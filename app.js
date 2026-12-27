@@ -36,7 +36,7 @@ const next=c=>c.i.find(o=>!read.has(o.id))||c.i[0];
 M.innerHTML=`<header class="name"><h1>${v.n}</h1></header>`+doors(v.c.map((c,i)=>{const o=next(c);return{n:esc(c.n),src:pic(v,i+1),off:OFF[v.id][i+1],c:LOOK[v.id][0],body:`<p class="nm">${esc(c.n)}</p><p class="ask">${wrap(o.t)}</p><a class="enter" href="#${o.id}">看這一條</a>`}}),last?last.ci:0,'five');slide()}
 
 // 畫好專屬插畫的條目；其他先用該章的圖
-const ART={bio:50,sense:50,cog:50,learn:50,dev:50,soc:50,pers:40};/* 每科已有專屬插畫的條數（從第 1 條算起） */
+const ART={bio:50,sense:50,cog:50,learn:50,dev:50,soc:50,pers:50};/* 每科已有專屬插畫的條數（從第 1 條算起） */
 // 長說明拆成一小段一小段，每段約兩句
 const beats=s=>{const p=[];for(const x of s.match(/[^。？！]+[。？！」]*/g)){const l=p.length-1;l>=0&&(p[l]+x).length<=62?p[l]+=x:p.push(x)}return p.map(x=>`<p>${esc(x)}</p>`).join('')};
 function item(o){title(o.t);const v=o.v,c=v.c[o.ci],p=v.items[o.no-2],n=v.items[o.no];read.add(o.id);store.set('read',[...read]);store.set('last',o.id);
