@@ -36,11 +36,11 @@ const next=c=>c.i.find(o=>!read.has(o.id))||c.i[0];
 M.innerHTML=`<header class="name"><h1>${v.n}</h1></header>`+doors(v.c.map((c,i)=>{const o=next(c);return{n:esc(c.n),src:pic(v,i+1),off:OFF[v.id][i+1],c:LOOK[v.id][0],body:`<p class="nm">${esc(c.n)}</p><p class="ask">${wrap(o.t)}</p><a class="enter" href="#${o.id}">看這一條</a>`}}),last?last.ci:0,'five');slide()}
 
 // 畫好專屬插畫的條目；其他先用該章的圖
-const ART=new Set(['bio-1','bio-2','bio-3','bio-4','bio-5','bio-6','bio-7','bio-8','bio-9','bio-10']);
+const ART={bio:20};/* 每科已有專屬插畫的條數（從第 1 條算起） */
 // 長說明拆成一小段一小段，每段約兩句
 const beats=s=>{const p=[];for(const x of s.match(/[^。？！]+[。？！」]*/g)){const l=p.length-1;l>=0&&(p[l]+x).length<=62?p[l]+=x:p.push(x)}return p.map(x=>`<p>${esc(x)}</p>`).join('')};
 function item(o){title(o.t);const v=o.v,c=v.c[o.ci],p=v.items[o.no-2],n=v.items[o.no];read.add(o.id);store.set('read',[...read]);store.set('last',o.id);
-const own=ART.has(o.id),A=own?`img/t/${o.id}a.webp`:pic(v,o.ci+1),B=own?`img/t/${o.id}b.webp`:'';
+const own=+o.id.split('-')[1]<=(ART[o.id.split('-')[0]]||0),A=own?`img/t/${o.id}a.webp`:pic(v,o.ci+1),B=own?`img/t/${o.id}b.webp`:'';
 M.innerHTML=`<div class="room" style="${ink(v)};--room:url(${pic(v)});--x:${AT[v.id][o.ci]}%"><article class="book">
 <div class="where"><a class="up" href="#${v.id}">回${v.n}</a><button type="button" id="list">換一條 ${o.no-o.ci*10}/10</button></div>
 <section class="open1"><div><h1>${wrap(o.t)}</h1><p class="ans">${esc(o.a)}</p></div><img src="${A}" width="1232" height="652" alt=""></section>
