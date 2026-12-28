@@ -16,7 +16,7 @@
 | `data.js` | 由工具產生，不要手改 |
 | `index.html` `style.css` `app.js` | 版面、程式 |
 | `img/` | `head` 首頁封面；`<科>` 條目頁左圖；`<科>-0` 首頁的門；`<科>-1`～`-5` 主題門 |
-| `img/t/` | 條目專屬插畫，`<科>-<條號>a` 畫原理、`b` 畫例子。`app.js` 的 `ART` 記每科做到第幾條，補完一章就把數字加 10 |
+| `img/t/` | 條目專屬插畫，`<科>-<條號>a` 畫原理、`b` 畫例子。500 條共 1000 張都已完成（`app.js` 的 `ART` 記每科做到第幾條） |
 | `img/wall` `paper` `grain` | 牆紙、紙頁、門板的底紋 |
 | `art-src/strip/` | 條目插畫的四格原圖，用 `python art-src/strip.py <科> <章>` 切開。構想在 `art-src/prompts/<科>.md`；`python art-src/gen.py <分鐘> <科>` 用 agy 生圖（每 5 小時約十張），其餘用瀏覽器的 Gemini |
 | `art-src/` | 插畫原圖。換圖後改 `cut.py` 的焦點座標，跑 `python art-src/cut.py`，把印出的 `OFF`、`AT` 貼回 `app.js`。`old/` 是前兩版的版面 |
